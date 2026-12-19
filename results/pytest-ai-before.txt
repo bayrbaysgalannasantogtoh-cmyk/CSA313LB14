@@ -1,0 +1,307 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/bayarbayasgalan/CSA313LB14/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/bayarbayasgalan/CSA313LB14/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 60 items
+
+tests_ai/test_validators.py::TestEmailPositive::test_valid_emails_return_true[user@example.com] PASSED [  1%]
+tests_ai/test_validators.py::TestEmailPositive::test_valid_emails_return_true[a@b.co] PASSED [  3%]
+tests_ai/test_validators.py::TestEmailPositive::test_valid_emails_return_true[first.last@mail.example.org] PASSED [  5%]
+tests_ai/test_validators.py::TestEmailPositive::test_valid_emails_return_true[a@b.c.d] PASSED [  6%]
+tests_ai/test_validators.py::TestEmailPositive::test_valid_emails_return_true[test@example.com] PASSED [  8%]
+tests_ai/test_validators.py::TestEmailAtSign::test_not_exactly_one_at_sign_is_invalid[userexample.com] PASSED [ 10%]
+tests_ai/test_validators.py::TestEmailAtSign::test_not_exactly_one_at_sign_is_invalid[] PASSED [ 11%]
+tests_ai/test_validators.py::TestEmailAtSign::test_not_exactly_one_at_sign_is_invalid[a@@b.co] FAILED [ 13%]
+tests_ai/test_validators.py::TestEmailAtSign::test_not_exactly_one_at_sign_is_invalid[a@b@c.co] FAILED [ 15%]
+tests_ai/test_validators.py::TestEmailAtSign::test_not_exactly_one_at_sign_is_invalid[a@b.co@] FAILED [ 16%]
+tests_ai/test_validators.py::TestEmailAtSign::test_not_exactly_one_at_sign_is_invalid[a@b@c@d.co] FAILED [ 18%]
+tests_ai/test_validators.py::TestEmailDomainDot::test_domain_without_dot_is_invalid[a@b] FAILED [ 20%]
+tests_ai/test_validators.py::TestEmailDomainDot::test_domain_without_dot_is_invalid[user@localhost] FAILED [ 21%]
+tests_ai/test_validators.py::TestEmailDomainDot::test_domain_without_dot_is_invalid[a.b@c] FAILED [ 23%]
+tests_ai/test_validators.py::TestEmailDomainDot::test_domain_without_dot_is_invalid[first.last@host] FAILED [ 25%]
+tests_ai/test_validators.py::TestEmailDomainDot::test_domain_with_exactly_one_dot_is_valid PASSED [ 26%]
+tests_ai/test_validators.py::TestEmailLocalPart::test_empty_local_part_is_invalid[@b.co] FAILED [ 28%]
+tests_ai/test_validators.py::TestEmailLocalPart::test_empty_local_part_is_invalid[@example.com] FAILED [ 30%]
+tests_ai/test_validators.py::TestEmailLocalPart::test_empty_local_part_is_invalid[@] FAILED [ 31%]
+tests_ai/test_validators.py::TestEmailLocalPart::test_single_char_local_part_is_valid PASSED [ 33%]
+tests_ai/test_validators.py::TestEmailBlockedDomain::test_test_com_is_rejected PASSED [ 35%]
+tests_ai/test_validators.py::TestEmailBlockedDomain::test_similar_but_different_domains_are_valid[user@mytest.com] PASSED [ 36%]
+tests_ai/test_validators.py::TestEmailBlockedDomain::test_similar_but_different_domains_are_valid[user@test.co] PASSED [ 38%]
+tests_ai/test_validators.py::TestEmailBlockedDomain::test_similar_but_different_domains_are_valid[user@test.org] PASSED [ 40%]
+tests_ai/test_validators.py::TestEmailBlockedDomain::test_similar_but_different_domains_are_valid[user@testing.com] PASSED [ 41%]
+tests_ai/test_validators.py::TestEmailBlockedDomain::test_similar_but_different_domains_are_valid[user@atest.com] PASSED [ 43%]
+tests_ai/test_validators.py::TestPasswordWeak::test_shorter_than_8_is_weak[] PASSED [ 45%]
+tests_ai/test_validators.py::TestPasswordWeak::test_shorter_than_8_is_weak[a] PASSED [ 46%]
+tests_ai/test_validators.py::TestPasswordWeak::test_shorter_than_8_is_weak[Ab1] PASSED [ 48%]
+tests_ai/test_validators.py::TestPasswordWeak::test_shorter_than_8_is_weak[abc1234] PASSED [ 50%]
+tests_ai/test_validators.py::TestPasswordWeak::test_shorter_than_8_is_weak[1234567] PASSED [ 51%]
+tests_ai/test_validators.py::TestPasswordWeak::test_shorter_than_8_is_weak[abcdefg] PASSED [ 53%]
+tests_ai/test_validators.py::TestPasswordWeak::test_shorter_than_8_is_weak[ab1!@#$] PASSED [ 55%]
+tests_ai/test_validators.py::TestPasswordMedium::test_long_but_missing_digit_or_letter_is_medium[abcdefgh] PASSED [ 56%]
+tests_ai/test_validators.py::TestPasswordMedium::test_long_but_missing_digit_or_letter_is_medium[12345678] PASSED [ 58%]
+tests_ai/test_validators.py::TestPasswordMedium::test_long_but_missing_digit_or_letter_is_medium[ABCDEFGHIJKL] PASSED [ 60%]
+tests_ai/test_validators.py::TestPasswordMedium::test_long_but_missing_digit_or_letter_is_medium[1234567890123] PASSED [ 61%]
+tests_ai/test_validators.py::TestPasswordMedium::test_long_but_missing_digit_or_letter_is_medium[!@#$%^&*] PASSED [ 63%]
+tests_ai/test_validators.py::TestPasswordStrong::test_long_with_digit_and_letter_is_strong[abcd1234] PASSED [ 65%]
+tests_ai/test_validators.py::TestPasswordStrong::test_long_with_digit_and_letter_is_strong[Passw0rd] PASSED [ 66%]
+tests_ai/test_validators.py::TestPasswordStrong::test_long_with_digit_and_letter_is_strong[a1111111] PASSED [ 68%]
+tests_ai/test_validators.py::TestPasswordStrong::test_long_with_digit_and_letter_is_strong[1aaaaaaa] PASSED [ 70%]
+tests_ai/test_validators.py::TestPasswordStrong::test_long_with_digit_and_letter_is_strong[abc123!@#xyz] PASSED [ 71%]
+tests_ai/test_validators.py::TestPasswordStrong::test_long_with_digit_and_letter_is_strong[Correct-Horse-Battery-Staple-9] PASSED [ 73%]
+tests_ai/test_validators.py::TestPasswordBoundary8::test_length_7_vs_8_same_content_type PASSED [ 75%]
+tests_ai/test_validators.py::TestAmbiguousSpec::test_dot_without_label_around_it[a@.com] SKIPPED [ 76%]
+tests_ai/test_validators.py::TestAmbiguousSpec::test_dot_without_label_around_it[a@b.] SKIPPED [ 78%]
+tests_ai/test_validators.py::TestAmbiguousSpec::test_dot_without_label_around_it[a@.] SKIPPED [ 80%]
+tests_ai/test_validators.py::TestAmbiguousSpec::test_blocked_domain_case_sensitivity SKIPPED [ 81%]
+tests_ai/test_validators.py::TestAmbiguousSpec::test_blocked_domain_subdomain SKIPPED [ 83%]
+tests_ai/test_validators.py::TestAmbiguousSpec::test_whitespace_and_illegal_characters[a b@c.co] SKIPPED [ 85%]
+tests_ai/test_validators.py::TestAmbiguousSpec::test_whitespace_and_illegal_characters[a@b .co] SKIPPED [ 86%]
+tests_ai/test_validators.py::TestAmbiguousSpec::test_whitespace_and_illegal_characters[ a@b.co] SKIPPED [ 88%]
+tests_ai/test_validators.py::TestAmbiguousSpec::test_whitespace_and_illegal_characters[a@b.co ] SKIPPED [ 90%]
+tests_ai/test_validators.py::TestAmbiguousSpec::test_non_string_input[None] SKIPPED [ 91%]
+tests_ai/test_validators.py::TestAmbiguousSpec::test_non_string_input[123] SKIPPED [ 93%]
+tests_ai/test_validators.py::TestAmbiguousSpec::test_unicode_letters_and_digits[\u043d\u0443\u0443\u0446\u04af\u0433\u044d\u044d12] SKIPPED [ 95%]
+tests_ai/test_validators.py::TestAmbiguousSpec::test_unicode_letters_and_digits[abcdefg\xb2] SKIPPED [ 96%]
+tests_ai/test_validators.py::TestAmbiguousSpec::test_whitespace_counts_toward_length[        ] SKIPPED [ 98%]
+tests_ai/test_validators.py::TestAmbiguousSpec::test_whitespace_counts_toward_length[ abc123 ] SKIPPED [100%]
+
+=================================== FAILURES ===================================
+_______ TestEmailAtSign.test_not_exactly_one_at_sign_is_invalid[a@@b.co] _______
+
+self = <tests_ai.test_validators.TestEmailAtSign object at 0x7ec393bbfce0>
+email = 'a@@b.co'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "userexample.com",   # '@' 0 ширхэг (boundary: 0)
+            "",                  # хоосон мөр - '@' байхгүй
+            "a@@b.co",           # '@' 2 ширхэг зэрэгцээ (boundary: 2)
+            "a@b@c.co",          # '@' 2 ширхэг тусдаа
+            "a@b.co@",           # төгсгөлд нэмэлт '@'
+            "a@b@c@d.co",        # '@' 3 ширхэг
+        ],
+    )
+    def test_not_exactly_one_at_sign_is_invalid(self, email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@@b.co')
+
+tests_ai/test_validators.py:63: AssertionError
+______ TestEmailAtSign.test_not_exactly_one_at_sign_is_invalid[a@b@c.co] _______
+
+self = <tests_ai.test_validators.TestEmailAtSign object at 0x7ec393bbfe10>
+email = 'a@b@c.co'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "userexample.com",   # '@' 0 ширхэг (boundary: 0)
+            "",                  # хоосон мөр - '@' байхгүй
+            "a@@b.co",           # '@' 2 ширхэг зэрэгцээ (boundary: 2)
+            "a@b@c.co",          # '@' 2 ширхэг тусдаа
+            "a@b.co@",           # төгсгөлд нэмэлт '@'
+            "a@b@c@d.co",        # '@' 3 ширхэг
+        ],
+    )
+    def test_not_exactly_one_at_sign_is_invalid(self, email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b@c.co')
+
+tests_ai/test_validators.py:63: AssertionError
+_______ TestEmailAtSign.test_not_exactly_one_at_sign_is_invalid[a@b.co@] _______
+
+self = <tests_ai.test_validators.TestEmailAtSign object at 0x7ec393bab770>
+email = 'a@b.co@'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "userexample.com",   # '@' 0 ширхэг (boundary: 0)
+            "",                  # хоосон мөр - '@' байхгүй
+            "a@@b.co",           # '@' 2 ширхэг зэрэгцээ (boundary: 2)
+            "a@b@c.co",          # '@' 2 ширхэг тусдаа
+            "a@b.co@",           # төгсгөлд нэмэлт '@'
+            "a@b@c@d.co",        # '@' 3 ширхэг
+        ],
+    )
+    def test_not_exactly_one_at_sign_is_invalid(self, email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b.co@')
+
+tests_ai/test_validators.py:63: AssertionError
+_____ TestEmailAtSign.test_not_exactly_one_at_sign_is_invalid[a@b@c@d.co] ______
+
+self = <tests_ai.test_validators.TestEmailAtSign object at 0x7ec393bcf460>
+email = 'a@b@c@d.co'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "userexample.com",   # '@' 0 ширхэг (boundary: 0)
+            "",                  # хоосон мөр - '@' байхгүй
+            "a@@b.co",           # '@' 2 ширхэг зэрэгцээ (boundary: 2)
+            "a@b@c.co",          # '@' 2 ширхэг тусдаа
+            "a@b.co@",           # төгсгөлд нэмэлт '@'
+            "a@b@c@d.co",        # '@' 3 ширхэг
+        ],
+    )
+    def test_not_exactly_one_at_sign_is_invalid(self, email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b@c@d.co')
+
+tests_ai/test_validators.py:63: AssertionError
+__________ TestEmailDomainDot.test_domain_without_dot_is_invalid[a@b] __________
+
+self = <tests_ai.test_validators.TestEmailDomainDot object at 0x7ec393bfac10>
+email = 'a@b'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "a@b",            # домэйнд '.' огт байхгүй (boundary: 0 цэг)
+            "user@localhost",  # '.'-гүй домэйн
+            "a.b@c",          # '.' зөвхөн local хэсэгт байна - домэйнд үгүй тул буруу
+            "first.last@host",  # дээрхтэй адил, илүү бодит жишээ
+        ],
+    )
+    def test_domain_without_dot_is_invalid(self, email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b')
+
+tests_ai/test_validators.py:79: AssertionError
+____ TestEmailDomainDot.test_domain_without_dot_is_invalid[user@localhost] _____
+
+self = <tests_ai.test_validators.TestEmailDomainDot object at 0x7ec393bfad50>
+email = 'user@localhost'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "a@b",            # домэйнд '.' огт байхгүй (boundary: 0 цэг)
+            "user@localhost",  # '.'-гүй домэйн
+            "a.b@c",          # '.' зөвхөн local хэсэгт байна - домэйнд үгүй тул буруу
+            "first.last@host",  # дээрхтэй адил, илүү бодит жишээ
+        ],
+    )
+    def test_domain_without_dot_is_invalid(self, email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@localhost')
+
+tests_ai/test_validators.py:79: AssertionError
+_________ TestEmailDomainDot.test_domain_without_dot_is_invalid[a.b@c] _________
+
+self = <tests_ai.test_validators.TestEmailDomainDot object at 0x7ec393ae82b0>
+email = 'a.b@c'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "a@b",            # домэйнд '.' огт байхгүй (boundary: 0 цэг)
+            "user@localhost",  # '.'-гүй домэйн
+            "a.b@c",          # '.' зөвхөн local хэсэгт байна - домэйнд үгүй тул буруу
+            "first.last@host",  # дээрхтэй адил, илүү бодит жишээ
+        ],
+    )
+    def test_domain_without_dot_is_invalid(self, email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a.b@c')
+
+tests_ai/test_validators.py:79: AssertionError
+____ TestEmailDomainDot.test_domain_without_dot_is_invalid[first.last@host] ____
+
+self = <tests_ai.test_validators.TestEmailDomainDot object at 0x7ec393ae83e0>
+email = 'first.last@host'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "a@b",            # домэйнд '.' огт байхгүй (boundary: 0 цэг)
+            "user@localhost",  # '.'-гүй домэйн
+            "a.b@c",          # '.' зөвхөн local хэсэгт байна - домэйнд үгүй тул буруу
+            "first.last@host",  # дээрхтэй адил, илүү бодит жишээ
+        ],
+    )
+    def test_domain_without_dot_is_invalid(self, email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('first.last@host')
+
+tests_ai/test_validators.py:79: AssertionError
+__________ TestEmailLocalPart.test_empty_local_part_is_invalid[@b.co] __________
+
+self = <tests_ai.test_validators.TestEmailLocalPart object at 0x7ec393bfa350>
+email = '@b.co'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "@b.co",          # local хоосон
+            "@example.com",   # local хоосон, жирийн домэйн
+            "@",              # зөвхөн '@'
+        ],
+    )
+    def test_empty_local_part_is_invalid(self, email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@b.co')
+
+tests_ai/test_validators.py:98: AssertionError
+______ TestEmailLocalPart.test_empty_local_part_is_invalid[@example.com] _______
+
+self = <tests_ai.test_validators.TestEmailLocalPart object at 0x7ec393bfae90>
+email = '@example.com'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "@b.co",          # local хоосон
+            "@example.com",   # local хоосон, жирийн домэйн
+            "@",              # зөвхөн '@'
+        ],
+    )
+    def test_empty_local_part_is_invalid(self, email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@example.com')
+
+tests_ai/test_validators.py:98: AssertionError
+____________ TestEmailLocalPart.test_empty_local_part_is_invalid[@] ____________
+
+self = <tests_ai.test_validators.TestEmailLocalPart object at 0x7ec393ae8770>
+email = '@'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "@b.co",          # local хоосон
+            "@example.com",   # local хоосон, жирийн домэйн
+            "@",              # зөвхөн '@'
+        ],
+    )
+    def test_empty_local_part_is_invalid(self, email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@')
+
+tests_ai/test_validators.py:98: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::TestEmailAtSign::test_not_exactly_one_at_sign_is_invalid[a@@b.co]
+FAILED tests_ai/test_validators.py::TestEmailAtSign::test_not_exactly_one_at_sign_is_invalid[a@b@c.co]
+FAILED tests_ai/test_validators.py::TestEmailAtSign::test_not_exactly_one_at_sign_is_invalid[a@b.co@]
+FAILED tests_ai/test_validators.py::TestEmailAtSign::test_not_exactly_one_at_sign_is_invalid[a@b@c@d.co]
+FAILED tests_ai/test_validators.py::TestEmailDomainDot::test_domain_without_dot_is_invalid[a@b]
+FAILED tests_ai/test_validators.py::TestEmailDomainDot::test_domain_without_dot_is_invalid[user@localhost]
+FAILED tests_ai/test_validators.py::TestEmailDomainDot::test_domain_without_dot_is_invalid[a.b@c]
+FAILED tests_ai/test_validators.py::TestEmailDomainDot::test_domain_without_dot_is_invalid[first.last@host]
+FAILED tests_ai/test_validators.py::TestEmailLocalPart::test_empty_local_part_is_invalid[@b.co]
+FAILED tests_ai/test_validators.py::TestEmailLocalPart::test_empty_local_part_is_invalid[@example.com]
+FAILED tests_ai/test_validators.py::TestEmailLocalPart::test_empty_local_part_is_invalid[@]
+================== 11 failed, 34 passed, 15 skipped in 0.09s ===================
