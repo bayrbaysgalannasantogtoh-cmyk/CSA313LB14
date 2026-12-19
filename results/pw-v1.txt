@@ -1,0 +1,9 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › tests_pw/login.spec.ts:8:5 › v1: #loginBtn локатороор нэвтрэх товчийг дарна (286ms)
+  -  2 [chromium] › tests_pw/login.spec.ts:13:5 › self-healing: AI-ийн санал болгосон локатор
+  ✓  3 [chromium] › tests_pw/login.spec.ts:19:5 › семантик локатор: getByRole (141ms)
+
+  1 skipped
+  2 passed (1.5s)

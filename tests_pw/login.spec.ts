@@ -1,18 +1,22 @@
 import { test, expect } from '@playwright/test';
-import { pathToFileURL } from 'url';
 import path from 'path';
+import { pathToFileURL } from 'url';
 
-// demo файлыг file:// URL болгоно (зам дахь зай, кирилл үсгийг зөв кодлоно)
-const pageUrl = (name: string) => pathToFileURL(path.resolve(__dirname, '..', name)).href;
-
-// Аль хуудсыг шалгахаа орчны хувьсагчаар сольно:
-//   DEMO=demo-v2.html npx playwright test
 const DEMO = process.env.DEMO ?? 'demo-v1.html';
+const PAGE_URL = pathToFileURL(path.resolve(process.cwd(), DEMO)).href;
 
-test(`id локатор — ${DEMO}`, async ({ page }) => {
-  await page.goto(pageUrl(DEMO));
+test('v1: #loginBtn локатороор нэвтрэх товчийг дарна', async ({ page }) => {
+  await page.goto(PAGE_URL);
   await page.locator('#loginBtn').click();
 });
 
-// TODO Ажил 3: AI-ийн санал болгосон (self-healing) локатортой тест
-// TODO Ажил 3: getByRole('button', { name: 'Нэвтрэх' }) семантик локатортой тест
+test('self-healing: AI-ийн санал болгосон локатор', async ({ page }) => {
+  test.skip(DEMO === 'demo-v1.html', 'v1-д form.auth-form байхгүй');
+  await page.goto(PAGE_URL);
+  await page.locator('form.auth-form button.btn-primary').click();
+});
+
+test('семантик локатор: getByRole', async ({ page }) => {
+  await page.goto(PAGE_URL);
+  await page.getByRole('button', { name: 'Нэвтрэх' }).click();
+});
