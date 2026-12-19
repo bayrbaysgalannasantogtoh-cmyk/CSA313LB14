@@ -19,6 +19,7 @@ from collections import Counter
 from datetime import date
 
 AS_OF = date(2026, 9, 1)
+STALE_BEFORE = date(2024, 9, 1)   # AS_OF-оос 2 жилийн өмнө; үүнээс ӨМНӨХ нь хуучирсан
 
 
 def load(path):
@@ -61,14 +62,29 @@ def check_consistency(rows):
 
 # ------------------------------------------------------------------ Accuracy
 def check_accuracy(rows, units):
-    # TODO: units.csv лавлахтай тулгах. units = {"U01": "Компьютерийн ухааны тэнхим", ...}
-    return []
+    """A1: unit_id лавлахад байхгүй. A2: unit_name нь лавлахын нэртэй таарахгүй."""
+    found = []
+    for n, r in rows:
+        uid = r["unit_id"]
+        if uid not in units:
+            found.append((n, f"A1 unit_id={uid!r} units.csv-д байхгүй"))
+        elif r["unit_name"] != units[uid]:
+            found.append((n, f"A2 unit_name={r['unit_name']!r}, лавлахад {units[uid]!r}"))
+    return found
 
 
 # ------------------------------------------------------------------ Timeliness
 def check_timeliness(rows):
-    # TODO: updated_at хуучирсан эсэх
-    return []
+    """T1: updated_at < 2024-09-01 бол хуучирсан (яг 2024-09-01 нь хуучирсан БИШ)."""
+    found = []
+    for n, r in rows:
+        try:
+            d = date.fromisoformat(r["updated_at"])
+        except ValueError:
+            continue          # огноо буруу бол Validity-ийн асуудал, энд тоолохгүй
+        if d < STALE_BEFORE:
+            found.append((n, "T1 updated_at 2 жилээс илүү шинэчлэгдээгүй"))
+    return found
 
 
 # ------------------------------------------------------------------ De-identification
